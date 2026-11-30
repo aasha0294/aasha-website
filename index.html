@@ -435,10 +435,25 @@ footer { background: var(--teal-night); color: #93B5B2; padding-block: 30px; fon
 
 @media(max-width:700px){
   .df-open{min-height:min(68vh,560px)}
-  .df-sec{padding-block:38px}
+  .df-sec{padding-block:30px}
   .df-h{font-size:clamp(2.6rem,12vw,3.4rem)}
 }
 
+
+/* ── folds: the band is long on a phone, so three sections collapse there ── */
+.df-fold{margin:0}
+.df-fold > summary{display:none}
+@media(max-width:700px){
+  .df-fold > summary{display:flex;align-items:center;justify-content:space-between;
+    gap:12px;cursor:pointer;list-style:none;margin-top:16px;padding:13px 16px;
+    border:1px solid rgba(239,212,166,.30);border-radius:7px;
+    background:rgba(246,241,231,.05);color:var(--gold);font-size:.70rem;
+    font-weight:800;letter-spacing:.13em;text-transform:uppercase}
+  .df-fold > summary::-webkit-details-marker{display:none}
+  .df-fold > summary::after{content:'+';font-size:1.15rem;line-height:1;font-weight:400}
+  .df-fold[open] > summary::after{content:'\2212'}
+  .df-fold[open] > summary{margin-bottom:6px}
+}
 </style>
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"TravelAgency",
@@ -551,6 +566,7 @@ footer { background: var(--teal-night); color: #93B5B2; padding-block: 30px; fon
 
 <!-- ============================================================ outbound -->
 
+<!-- BAND:START -->
 <section class="df" id="in-focus">
 
   <!-- the opener -->
@@ -559,10 +575,7 @@ footer { background: var(--teal-night); color: #93B5B2; padding-block: 30px; fon
     <div class="wrap gutter df-open-in">
       <p class="df-kick"><i></i> In focus this month &middot; December 2026</p>
       <h2 class="df-h">Japan,<em>in deep snow</em></h2>
-      <p class="df-lede">Nine days from Tokyo to Kyoto in the depth of winter, when
-      the snow is at its heaviest and the gardens are empty. Monkeys sit in a hot
-      spring while it snows on them, and one farmhouse village is lit for four
-      nights in the whole year.</p>
+      <p class="df-lede">Nine days from Tokyo to Kyoto in the depth of winter, when the snow is at its heaviest and the gardens are empty. Monkeys sit in a hot spring while it snows on them, and one farmhouse village is lit for four nights in the whole year.</p>
       <div class="df-acts">
         <a class="btn btn-gold" href="https://wa.me/919982206401?text=Hi%20Aasha%20Tours%20%E2%80%94%20I%20am%20interested%20in%20the%20Japan%20trip.%0A%0ATravel%20dates%3A%0ATravellers%3A%0APassports%20held%3A">Plan this trip on WhatsApp</a>
         <a class="btn btn-ghost" href="/bulletin.html">Read the December bulletin</a>
@@ -581,13 +594,8 @@ footer { background: var(--teal-night); color: #93B5B2; padding-block: 30px; fon
     <h3>Why this month, and <em>not another</em></h3>
     <div class="df-only">
       <b>Four nights, and the dates are fixed</b>
-      <p>The Shirakawa-go winter light-up runs on <strong>11, 17, 24 and 31 January
-      2027</strong> and no other night. Entry is by reservation; there is no walk-up,
-      and both the parking ballot and the village lodging for those dates have already
-      gone.</p>
-      <p>What is left runs through the coach operators, which is the part we can still
-      work. Tell us early and we will try. Leave it to January and the answer is no. The village is still worth
-      the drive, but it will not be lit.</p>
+      <p>The Shirakawa-go winter light-up runs on <strong>11, 17, 24 and 31 January 2027</strong> and no other night. Entry is by reservation; there is no walk-up, and both the parking ballot and the village lodging for those dates have already gone.</p>
+      <p>What is left runs through the coach operators, which is the part we can still work. Tell us early and we will try. Leave it to January and the answer is no. The village is still worth the drive, but it will not be lit.</p>
     </div>
   </div>
 
@@ -618,9 +626,12 @@ footer { background: var(--teal-night); color: #93B5B2; padding-block: 30px; fon
       </figure>
       <div>
         <h3>What you <em>will eat</em></h3>
-        <ul class="df-list">
+        <details class="df-fold" open>
+          <summary>The four food notes</summary>
+          <ul class="df-list">
           <li><b>Ramen, soba, sushi, kaiseki</b><i>Eaten properly, in the cold, these are a reason to come on their own.</i></li><li><b>If you are vegetarian, read this</b><i><em>Dashi</em>, a stock made from dried fish, is in almost everything, miso soup and most vegetable dishes included. Vegetarian has to be asked for in Japanese, not assumed.</i></li><li><b>Shojin ryori</b><i>Buddhist temple cooking in Kyoto. Entirely plant-based, several centuries old, and worth planning a meal around.</i></li><li><b>Jain and strict vegetarian travellers</b><i>We brief the hotels before you arrive and send you a card in Japanese to hand across. It is the difference between eating well and eating rice.</i></li>
         </ul>
+        </details>
       </div>
     </div>
   </div>
@@ -630,11 +641,13 @@ footer { background: var(--teal-night); color: #93B5B2; padding-block: 30px; fon
     <div class="df-cols">
       <div>
         <h3>Getting there <em>from Udaipur</em></h3>
-        <p>No direct flight from Udaipur. One connection, and both Delhi and Mumbai
-        fly non-stop to Tokyo.</p>
-        <ul class="df-list">
+        <p>No direct flight from Udaipur. One connection, and both Delhi and Mumbai fly non-stop to Tokyo.</p>
+        <details class="df-fold" open>
+          <summary>The four legs, in order</summary>
+          <ul class="df-list">
           <li><b>Udaipur to Delhi</b><i>One hour twenty, several times a day. The package is priced from Delhi or Mumbai; this sector is added on request.</i></li><li><b>Delhi or Mumbai to Tokyo Haneda</b><i>Air India flies both non-stop; Japan Airlines also flies Delhi&ndash;Haneda. Around eight hours.</i></li><li><b>Japan is 3&frac12; hours ahead</b><i>Leave at night, land in the morning, and the first day is not lost.</i></li><li><b>Inside Japan</b><i>The shinkansen does all of it. We work out whether a rail pass actually saves you money on this route. Often it does not.</i></li>
         </ul>
+        </details>
       </div>
       <figure style="margin:0;border-radius:9px;overflow:hidden;position:relative">
         <img src="img/kenrokuen.jpg" loading="lazy" decoding="async" style="display:block;width:100%;height:100%;min-height:320px;object-fit:cover"
@@ -646,37 +659,28 @@ footer { background: var(--teal-night); color: #93B5B2; padding-block: 30px; fon
 
   <div class="wrap gutter df-sec df-rise">
     <h3>Nine days, and why <em>they fall this way</em></h3>
-    <p>Built so the long train days sit between the cold days, and so Shirakawa-go
-    lands on a light-up night if we book early enough. Yours will change; this is where we start from.</p>
-    <ul class="df-days">
-      <li class="df-day"><b>Days 1 &ndash; 3</b><strong>Tokyo</strong><span>Arrive Haneda. The city at its clearest: Fuji is visible from Tokyo more often in winter than any other season.</span></li><li class="df-day"><b>Day 4</b><strong>Nagano</strong><span>Shinkansen up into the snow. Jigokudani in the afternoon.</span></li><li class="df-day"><b>Days 5 &ndash; 6</b><strong>Kanazawa</strong><span>Kenrokuen, the samurai and geisha districts, and the fish market in its best month.</span></li><li class="df-day"><b>Day 7</b><strong>Shirakawa-go</strong><span>The valley, and the light-up if the dates fall right.</span></li><li class="df-day"><b>Days 8 &ndash; 9</b><strong>Kyoto</strong><span>Temples, Arashiyama, and the flight home from Osaka.</span></li>
-    </ul>
+    <p>Built so the long train days sit between the cold days, and so Shirakawa-go lands on a light-up night if we book early enough. Yours will change; this is where we start from.</p>
+    <details class="df-fold" open>
+          <summary>The nine days, day by day</summary>
+          <ul class="df-days">
+          <li class="df-day"><b>Days 1 &ndash; 3</b><strong>Tokyo</strong><span>Arrive Haneda. The city at its clearest: Fuji is visible from Tokyo more often in winter than any other season.</span></li><li class="df-day"><b>Day 4</b><strong>Nagano</strong><span>Shinkansen up into the snow. Jigokudani in the afternoon.</span></li><li class="df-day"><b>Days 5 &ndash; 6</b><strong>Kanazawa</strong><span>Kenrokuen, the samurai and geisha districts, and the fish market in its best month.</span></li><li class="df-day"><b>Day 7</b><strong>Shirakawa-go</strong><span>The valley, and the light-up if the dates fall right.</span></li><li class="df-day"><b>Days 8 &ndash; 9</b><strong>Kyoto</strong><span>Temples, Arashiyama, and the flight home from Osaka.</span></li>
+        </ul>
+        </details>
   </div>
 
   <!-- cost -->
   <div class="wrap gutter df-sec df-rise">
     <div class="df-cost">
       <h3>What it costs</h3>
-      <p>Rates move weekly, which is why there is no price on this page. January
-      allocation at the four-star hotels moves daily, and the Delhi and Mumbai
-      fares move with it.</p>
-      <p>Send your dates and how many are travelling. You get a written costing
-      with the land package, the flights and the visa each on its own line, so
-      you can see what you are paying for &mdash; and what the next hotel
-      category up would add.</p>
+      <p>Rates move weekly, which is why there is no price on this page. January allocation at the four-star hotels moves daily, and the Delhi and Mumbai fares move with it.</p>
+      <p>Send your dates and how many are travelling. You get a written costing with the land package, the flights and the visa each on its own line, so you can see what you are paying for &mdash; and what the next hotel category up would add.</p>
       <a class="btn btn-gold" href="https://wa.me/919982206401?text=Hi%20Aasha%20Tours%20%E2%80%94%20I%20would%20like%20a%20costing%20for%20Japan%20in%20January%20or%20February.%0A%0ATravel%20dates%3A%0ATravellers%3A%0APassports%20held%3A">Ask for a costing on WhatsApp</a>
-      <p class="df-fine">Four-star hotels, twin sharing, eight nights. Priced
-      <b>ex Delhi or Mumbai</b>; the Udaipur&ndash;Delhi sector is quoted separately.
-      TCS at 2% applies on the invoice value including GST.</p>
+      <p class="df-fine">Four-star hotels, twin sharing, eight nights. Priced <b>ex Delhi or Mumbai</b>; the Udaipur&ndash;Delhi sector is quoted separately. TCS at 2% applies on the invoice value including GST.</p>
     </div>
 
     <div class="df-visa">
       <b>One thing about the Japan visa that catches people out</b>
-      <p>Japan has moved to an eVISA, but the application still goes through VFS, and the
-      approval is <strong>not a sticker in your passport</strong>. It is an issuance notice
-      you have to show on a phone at check-in &mdash; a printout or a screenshot is refused
-      at the counter. Our visa desk fills the form, books the appointment, checks every
-      document before it goes in, and hands the passport back to you.</p>
+      <p>Japan has moved to an eVISA, but the application still goes through VFS, and the approval is <strong>not a sticker in your passport</strong>. It is an issuance notice you have to show on a phone at check-in &mdash; a printout or a screenshot is refused at the counter. Our visa desk fills the form, books the appointment, checks every document before it goes in, and hands the passport back to you.</p>
     </div>
 
     <div class="df-foot">
@@ -686,7 +690,17 @@ footer { background: var(--teal-night); color: #93B5B2; padding-block: 30px; fon
   </div>
 
 </section>
+<!-- BAND:END -->
 
+<script>
+/* Fold the long sections on a phone. They are <details open> in the source, so
+   desktop, a crawler and a browser without JS all get the full text. */
+(function () {
+  if (window.innerWidth > 700) return;
+  var d = document.querySelectorAll('.df-fold[open]');
+  for (var i = 0; i < d.length; i++) { d[i].open = false; }
+})();
+</script>
 
 <section id="outbound">
   <div class="wrap gutter">
