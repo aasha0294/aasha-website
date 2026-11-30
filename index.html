@@ -307,6 +307,138 @@ footer { background: var(--teal-night); color: #93B5B2; padding-block: 30px; fon
 @media (max-width: 480px) { .wa-float a span { display: none; } .wa-float a { padding: 15px; } }
 
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; } }
+
+/* ═══════════════════ Destination in focus ═══════════════════
+   One band on the homepage, rebuilt each month around the bulletin's
+   featured destination. All .df- prefixed. */
+
+.df{color:var(--cream);background:var(--teal-night)}
+
+/* ── the opener: photograph first, everything else over it ── */
+.df-open{position:relative;min-height:min(88vh,760px);display:flex;align-items:flex-end;
+  overflow:hidden;isolation:isolate}
+.df-open img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2;
+  transform:scale(1.06);animation:df-drift 26s ease-in-out infinite alternate}
+@keyframes df-drift{from{transform:scale(1.06) translate3d(0,0,0)}
+                    to{transform:scale(1.14) translate3d(-1.2%,-1.4%,0)}}
+.df-open::after{content:'';position:absolute;inset:0;z-index:-1;
+  /* Weighted left and down, where the type sits, so the right of the frame keeps
+     its colour. A flat teal wash over the whole image turned red gates grey-green. */
+  background:
+    linear-gradient(100deg, rgba(4,26,26,.93) 0%, rgba(4,26,26,.74) 34%,
+                            rgba(4,26,26,.26) 64%, rgba(4,26,26,.06) 100%),
+    linear-gradient(to top,  rgba(4,26,26,.68) 0%, rgba(4,26,26,.10) 42%, transparent 70%)}
+.df-open-in{padding-block:clamp(44px,7vw,80px);width:100%}
+
+.df-kick{font-size:.68rem;font-weight:800;letter-spacing:.26em;text-transform:uppercase;
+  color:var(--gold);margin:0 0 18px;display:flex;align-items:center;gap:13px;flex-wrap:wrap}
+.df-kick i{width:40px;height:2px;background:var(--gold);display:inline-block;font-style:normal}
+
+.df-h{font-family:var(--display);font-weight:700;margin:0;letter-spacing:-.018em;
+  font-size:clamp(3.1rem,10.5vw,7.4rem);line-height:.9}
+.df-h em{font-style:italic;color:var(--gold-lt);display:block}
+.df-lede{margin:22px 0 0;font-size:clamp(1.04rem,1.8vw,1.22rem);line-height:1.62;
+  color:#D5E4E2;max-width:50ch}
+.df-open .df-acts{margin-top:30px}
+.df-acts{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+.df-credit{position:absolute;right:14px;bottom:10px;font-size:.62rem;color:rgba(214,228,226,.5);
+  z-index:1;letter-spacing:.04em}
+
+/* ── fact strip ── */
+.df-facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(11rem,1fr));gap:1px;
+  background:rgba(239,212,166,.2)}
+.df-fact{background:#07302f;padding:22px 24px}
+.df-fact b{display:block;font-size:.6rem;font-weight:800;letter-spacing:.15em;
+  text-transform:uppercase;color:#8FB3B0;margin-bottom:8px}
+.df-fact span{font-family:var(--display);font-size:1.6rem;font-weight:600;color:var(--cream);line-height:1.1}
+.df-fact i{display:block;font-style:normal;font-size:.78rem;color:#8FB3B0;margin-top:6px;line-height:1.45}
+
+/* ── generic section inside the band ── */
+.df-sec{padding-block:clamp(46px,6vw,74px)}
+.df-sec h3{font-family:var(--display);font-size:clamp(1.8rem,3.6vw,2.6rem);font-weight:700;
+  margin:0 0 10px;line-height:1.1}
+.df-sec h3 em{font-style:italic;color:var(--gold-lt)}
+.df-sec > p{margin:0;color:#C6D9D7;font-size:1rem;line-height:1.68;max-width:60ch}
+
+/* ── the exclusivity callout ── */
+.df-only{background:rgba(217,154,61,.13);border-left:3px solid var(--gold);
+  border-radius:0 7px 7px 0;padding:24px 28px;margin-top:26px}
+.df-only b{display:block;font-size:.63rem;font-weight:800;letter-spacing:.17em;
+  text-transform:uppercase;color:var(--gold);margin-bottom:10px}
+.df-only p{margin:0;line-height:1.72;color:var(--cream);font-size:1.04rem}
+.df-only p + p{margin-top:11px;color:#C6D9D7;font-size:.96rem}
+
+/* ── picture + list, alternating ── */
+.df-split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px;align-items:center}
+.df-split.flip > figure{order:2}
+@media(max-width:880px){.df-split{grid-template-columns:1fr;gap:26px}.df-split.flip > figure{order:0}}
+.df-split figure{margin:0;position:relative;border-radius:9px;overflow:hidden}
+.df-split figure img{display:block;width:100%;height:clamp(300px,42vw,460px);object-fit:cover}
+.df-split figure figcaption{position:absolute;left:0;right:0;bottom:0;padding:26px 20px 13px;
+  font-size:.74rem;color:#D5E4E2;background:linear-gradient(transparent,rgba(6,40,39,.85))}
+
+.df-list{list-style:none;margin:16px 0 0;padding:0}
+.df-list li{padding:11px 0;border-bottom:1px solid rgba(239,212,166,.15);font-size:.97rem;line-height:1.55}
+.df-list li:last-child{border-bottom:0}
+.df-list li b{display:block;color:var(--gold-lt);font-weight:700;margin-bottom:3px}
+.df-list li i{font-style:normal;color:#A9C4C2;font-size:.9rem;line-height:1.6;display:block}
+.df-list li i em{font-style:italic;display:inline;color:inherit}
+
+.df-cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(17rem,1fr));gap:30px 44px;margin-top:10px}
+
+/* ── itinerary ── */
+.df-days{list-style:none;margin:26px 0 0;padding:0;display:grid;grid-template-columns:repeat(5,1fr);
+  gap:1px;background:rgba(239,212,166,.2);border-radius:7px;overflow:hidden}
+@media(max-width:1040px){.df-days{grid-template-columns:repeat(3,1fr)}}
+@media(max-width:700px){.df-days{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:430px){.df-days{grid-template-columns:1fr}}
+.df-day{background:#07302f;padding:19px 21px}
+.df-day b{display:block;font-size:.62rem;font-weight:800;letter-spacing:.14em;text-transform:uppercase;
+  color:var(--gold);margin-bottom:7px}
+.df-day strong{display:block;font-family:var(--display);font-size:1.25rem;font-weight:600;
+  margin-bottom:5px;color:var(--cream)}
+.df-day span{font-size:.88rem;line-height:1.55;color:#A9C4C2}
+
+/* ── cost ── */
+.df-cost{background:var(--cream);color:var(--ink);border-radius:9px;padding:32px 34px}
+.df-cost h3{color:var(--teal-deep);margin-bottom:8px}
+.df-cost > p{color:var(--ink-soft)}
+.df-cost > p + p{margin-top:15px}
+.df-cost .btn{margin-top:22px}
+.df-rows{display:grid;grid-template-columns:repeat(auto-fit,minmax(13rem,1fr));gap:18px;margin-top:24px}
+.df-row{border-top:2px solid var(--gold);padding-top:14px;display:flex;flex-direction:column}
+.df-row b{display:block;font-size:.63rem;font-weight:800;letter-spacing:.14em;text-transform:uppercase;
+  color:var(--ink-faint);margin-bottom:7px}
+.df-row span{font-family:var(--display);font-size:1.8rem;font-weight:700;color:var(--teal-deep);line-height:1.1}
+.df-row i{display:block;font-style:normal;font-size:.82rem;color:var(--ink-soft);margin-top:6px;line-height:1.5}
+.df-fine{margin:26px 0 0;padding-top:16px;border-top:1px solid var(--line);
+  font-size:.82rem;color:var(--ink-faint);line-height:1.62}
+
+/* ── visa note ── */
+.df-visa{border:1px solid rgba(239,212,166,.26);border-radius:7px;padding:24px 28px;
+  background:rgba(246,241,231,.05);margin-top:28px}
+.df-visa b{display:block;font-size:.63rem;font-weight:800;letter-spacing:.17em;text-transform:uppercase;
+  color:var(--gold);margin-bottom:10px}
+.df-visa p{margin:0;line-height:1.72;color:#C6D9D7;font-size:.98rem}
+
+.df-foot{display:flex;gap:14px;flex-wrap:wrap;align-items:center;margin-top:34px}
+.df-note{font-size:.84rem;color:#8FB3B0}
+
+/* ── arrival on scroll. One observer, one transition, nothing else. ── */
+.df-rise{opacity:0;transform:translate3d(0,22px,0);
+  transition:opacity .7s cubic-bezier(.2,.7,.3,1),transform .7s cubic-bezier(.2,.7,.3,1)}
+.df-rise.is-in{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){
+  .df-rise{opacity:1;transform:none;transition:none}
+  .df-open img{animation:none}
+}
+
+@media(max-width:700px){
+  .df-open{min-height:min(68vh,560px)}
+  .df-sec{padding-block:38px}
+  .df-h{font-size:clamp(2.6rem,12vw,3.4rem)}
+}
+
 </style>
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"TravelAgency",
@@ -362,6 +494,7 @@ footer { background: var(--teal-night); color: #93B5B2; padding-block: 30px; fon
       <a class="lnk" href="#inbound">Rajasthan tours</a>
       <a class="lnk" href="weddings.html">Weddings</a>
       <a class="lnk" href="#corporate">Corporate</a>
+      <a class="lnk" href="#in-focus">In focus</a>
       <a class="lnk" href="bulletin.html">Bulletin</a>
       <a class="lnk" href="#why-agent">Why an agent</a>
       <a class="lnk" href="#reviews">Reviews</a>
@@ -417,6 +550,143 @@ footer { background: var(--teal-night); color: #93B5B2; padding-block: 30px; fon
 </div>
 
 <!-- ============================================================ outbound -->
+
+<section class="df" id="in-focus">
+
+  <!-- the opener -->
+  <div class="df-open">
+    <img src="img/torii.jpg" alt="Red torii gates under deep snow in winter, Hokkaido, Japan" fetchpriority="high" decoding="async">
+    <div class="wrap gutter df-open-in">
+      <p class="df-kick"><i></i> In focus this month &middot; December 2026</p>
+      <h2 class="df-h">Japan,<em>in deep snow</em></h2>
+      <p class="df-lede">Nine days from Tokyo to Kyoto, through the one season most
+      people never see the country in. Monkeys sitting in a hot spring while it snows
+      on them. A farmhouse village lit for four nights only.</p>
+      <div class="df-acts">
+        <a class="btn btn-gold" href="https://wa.me/919982206401?text=Hi%20Aasha%20Tours%20%E2%80%94%20I%20am%20interested%20in%20the%20Japan%20trip.%0A%0ATravel%20dates%3A%0ATravellers%3A%0APassports%20held%3A">Plan this trip on WhatsApp</a>
+        <a class="btn btn-ghost" href="/bulletin.html">Read the December bulletin</a>
+      </div>
+    </div>
+    <span class="df-credit">Photograph: Cuvii</span>
+  </div>
+
+  <!-- the facts -->
+  <div class="df-facts">
+    <div class="df-fact"><b>BEST MONTHS</b><span>Jan &ndash; Feb</span><i>Cold, clear, and far emptier than blossom season</i></div><div class="df-fact"><b>TRIP LENGTH</b><span>09 Days</span><i>Tokyo &middot; Nagano &middot; Kanazawa &middot; Shirakawa-go &middot; Kyoto</i></div><div class="df-fact"><b>FLYING TIME</b><span>~8 hours</span><i>Non-stop from Delhi or Mumbai</i></div><div class="df-fact"><b>VISA</b><span>Required</span><i>eVISA, but still filed through VFS</i></div>
+  </div>
+
+  <!-- why this month -->
+  <div class="wrap gutter df-sec df-rise">
+    <h3>Why this month, and <em>not another</em></h3>
+    <div class="df-only">
+      <b>Four nights, and then it is over</b>
+      <p>The Shirakawa-go winter light-up runs on <strong>11, 17, 24 and 31 January
+      2027</strong> and no other night. Entry is by reservation; there is no walk-up,
+      and both the parking ballot and the village lodging for those dates have already
+      gone.</p>
+      <p>What is left runs through the coach operators, which is the part we can still
+      work. Tell us early and we will try. Leave it to January and the answer is no
+      &mdash; and the village, while still worth the drive, will not be lit.</p>
+    </div>
+  </div>
+
+  <!-- where you go -->
+  <div class="wrap gutter df-sec df-rise">
+    <div class="df-split">
+      <figure>
+        <img src="img/shirakawago.jpg" loading="lazy" decoding="async"
+             alt="The thatched farmhouses of Shirakawa-go under heavy snow, seen from the observation deck">
+        <figcaption>Shirakawa-go from the observation deck &middot; Photograph: Da-shika</figcaption>
+      </figure>
+      <div>
+        <h3>Where you <em>actually go</em></h3>
+        <ul class="df-list">
+          <li><b>Jigokudani, Nagano</b><i>The snow monkeys, in the hot spring. Open 09:00&ndash;16:00 in winter, a two-kilometre walk in from Kanbayashi. They are wild animals &mdash; on a warm day they stay up the valley.</i></li><li><b>Shirakawa-go</b><i>Thatched farmhouses under two feet of snow, in a valley that closes in around them.</i></li><li><b>Kenrokuen, Kanazawa</b><i>One of the three great gardens of Japan, the pines roped up against the weight of the snow.</i></li><li><b>Tokyo and Kyoto</b><i>The two ends of the country&rsquo;s character &mdash; and in winter, temple moss under snow with nobody standing on it.</i></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <!-- food -->
+  <div class="wrap gutter df-sec df-rise">
+    <div class="df-split flip">
+      <figure>
+        <img src="img/monkey.jpg" loading="lazy" decoding="async"
+             alt="A Japanese macaque sitting in a steaming hot spring at Jigokudani, Nagano">
+        <figcaption>Jigokudani, Nagano &middot; Photograph: Ale</figcaption>
+      </figure>
+      <div>
+        <h3>What you <em>will eat</em></h3>
+        <ul class="df-list">
+          <li><b>Ramen, soba, sushi, kaiseki</b><i>Eaten properly, in the cold, these are a reason to come on their own.</i></li><li><b>If you are vegetarian, read this</b><i><em>Dashi</em>, a stock made from dried fish, is in almost everything &mdash; miso soup and most vegetable dishes included. Vegetarian has to be asked for in Japanese, not assumed.</i></li><li><b>Shojin ryori</b><i>Buddhist temple cooking in Kyoto. Entirely plant-based, several centuries old, and worth planning a meal around.</i></li><li><b>Jain and strict vegetarian travellers</b><i>We brief the hotels before you arrive and send you a card in Japanese to hand across. It is the difference between eating well and eating rice.</i></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <!-- getting there + itinerary -->
+  <div class="wrap gutter df-sec df-rise">
+    <div class="df-cols">
+      <div>
+        <h3>Getting there <em>from Udaipur</em></h3>
+        <p>There is no direct flight from Udaipur, and there does not need to be.</p>
+        <ul class="df-list">
+          <li><b>Udaipur to Delhi</b><i>One hour twenty, several times a day. The package is priced from Delhi or Mumbai; this sector is added on request.</i></li><li><b>Delhi or Mumbai to Tokyo Haneda</b><i>Air India flies both non-stop; Japan Airlines also flies Delhi&ndash;Haneda. Around eight hours.</i></li><li><b>Japan is 3&frac12; hours ahead</b><i>Leave at night, land in the morning, and the first day is not lost.</i></li><li><b>Inside Japan</b><i>The shinkansen does all of it. We work out whether a rail pass actually saves you money on this route &mdash; often it does not.</i></li>
+        </ul>
+      </div>
+      <figure style="margin:0;border-radius:9px;overflow:hidden;position:relative">
+        <img src="img/kenrokuen.jpg" loading="lazy" decoding="async" style="display:block;width:100%;height:100%;min-height:320px;object-fit:cover"
+             alt="A stone lantern under snow in Kenrokuen garden, Kanazawa">
+        <figcaption style="position:absolute;left:0;right:0;bottom:0;padding:26px 20px 13px;font-size:.74rem;color:#D5E4E2;background:linear-gradient(transparent,rgba(6,40,39,.85))">Kenrokuen, Kanazawa &middot; Photograph: Soyoung HAN</figcaption>
+      </figure>
+    </div>
+  </div>
+
+  <div class="wrap gutter df-sec df-rise">
+    <h3>Nine days, and why <em>they fall this way</em></h3>
+    <p>Built so the long train days sit between the cold days, and so Shirakawa-go
+    lands on a light-up night if we book early enough. Yours will change &mdash; this
+    is the shape, not the rule.</p>
+    <ul class="df-days">
+      <li class="df-day"><b>Days 1 &ndash; 3</b><strong>Tokyo</strong><span>Arrive Haneda. The city at its clearest &mdash; Fuji is visible from Tokyo more often in winter than any other season.</span></li><li class="df-day"><b>Day 4</b><strong>Nagano</strong><span>Shinkansen up into the snow. Jigokudani in the afternoon.</span></li><li class="df-day"><b>Days 5 &ndash; 6</b><strong>Kanazawa</strong><span>Kenrokuen, the samurai and geisha districts, and the fish market in its best month.</span></li><li class="df-day"><b>Day 7</b><strong>Shirakawa-go</strong><span>The valley, and the light-up if the dates fall right.</span></li><li class="df-day"><b>Days 8 &ndash; 9</b><strong>Kyoto</strong><span>Temples, Arashiyama, and the flight home from Osaka.</span></li>
+    </ul>
+  </div>
+
+  <!-- cost -->
+  <div class="wrap gutter df-sec df-rise">
+    <div class="df-cost">
+      <h3>What it costs</h3>
+      <p>Rates move weekly, which is why there is no price on this page. January
+      allocation at the four-star hotels moves daily, and the Delhi and Mumbai
+      fares move with it.</p>
+      <p>Send your dates and how many are travelling. You get a written costing
+      with the land package, the flights and the visa each on its own line, so
+      you can see what you are paying for &mdash; and what the next hotel
+      category up would add.</p>
+      <a class="btn btn-gold" href="https://wa.me/919982206401?text=Hi%20Aasha%20Tours%20%E2%80%94%20I%20would%20like%20a%20costing%20for%20Japan%20in%20January%20or%20February.%0A%0ATravel%20dates%3A%0ATravellers%3A%0APassports%20held%3A">Ask for a costing on WhatsApp</a>
+      <p class="df-fine">Four-star hotels, twin sharing, eight nights. Priced
+      <b>ex Delhi or Mumbai</b>; the Udaipur&ndash;Delhi sector is quoted separately.
+      TCS at 2% applies on the invoice value including GST.</p>
+    </div>
+
+    <div class="df-visa">
+      <b>One thing about the Japan visa that catches people out</b>
+      <p>Japan has moved to an eVISA, but the application still goes through VFS, and the
+      approval is <strong>not a sticker in your passport</strong>. It is an issuance notice
+      you have to show on a phone at check-in &mdash; a printout or a screenshot is refused
+      at the counter. Our visa desk fills the form, books the appointment, checks every
+      document before it goes in, and hands the passport back to you.</p>
+    </div>
+
+    <div class="df-foot">
+      <a class="btn btn-gold" href="https://wa.me/919982206401?text=Hi%20Aasha%20Tours%20%E2%80%94%20I%20am%20interested%20in%20the%20Japan%20trip.%0A%0ATravel%20dates%3A%0ATravellers%3A%0APassports%20held%3A">Plan this trip on WhatsApp</a>
+      <span class="df-note">Next month a different destination takes this place.</span>
+    </div>
+  </div>
+
+</section>
+
+
 <section id="outbound">
   <div class="wrap gutter">
     <div class="band-head">
@@ -964,5 +1234,24 @@ footer { background: var(--teal-night); color: #93B5B2; padding-block: 30px; fon
   });
 </script>
 
+
+<script>
+/* Destination band: one observer, one class. The text is in the HTML and only
+   its opacity animates, so nothing is hidden from a crawler. */
+(function () {
+  var els = document.querySelectorAll('.df-rise');
+  if (!('IntersectionObserver' in window) ||
+      window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    els.forEach(function (e) { e.classList.add('is-in'); });
+    return;
+  }
+  var io = new IntersectionObserver(function (entries) {
+    entries.forEach(function (en) {
+      if (en.isIntersecting) { en.target.classList.add('is-in'); io.unobserve(en.target); }
+    });
+  }, { rootMargin: '0px 0px -8% 0px', threshold: 0.08 });
+  els.forEach(function (e) { io.observe(e); });
+})();
+</script>
 </body>
 </html>
