@@ -147,6 +147,8 @@ section { padding-block: clamp(50px, 7vw, 88px); }
 .svc-grid { grid-template-columns: repeat(auto-fit, minmax(252px, 1fr)); }
 .svc { background: var(--paper); padding: 24px 22px; display: flex; flex-direction: column; gap: 8px; min-width: 0; }
 .svc h4 { font-size: 22px; color: var(--teal-deep); }
+.svc h4 a { text-decoration: none; border-bottom: 2px solid var(--gold-lt); }
+.svc h4 a:hover { border-color: var(--gold); }
 .svc p { font-size: 14.5px; color: var(--ink-soft); }
 .svc .tags { margin-top: 4px; display: flex; flex-wrap: wrap; gap: 6px; }
 .svc .tags span { font-size: 11.5px; font-weight: 700; letter-spacing: .04em; color: var(--teal); background: var(--teal-mist); padding: 4px 9px; border-radius: 3px; }
@@ -719,12 +721,12 @@ footer { background: var(--teal-night); color: #93B5B2; padding-block: 30px; fon
 
     <div class="svc-grid">
       <article class="svc">
-        <h4>Air Ticketing</h4>
+        <h4><a href="/air-ticketing/">Air Ticketing</a></h4>
         <p>Domestic and international, issued directly as an accredited agent rather than resold. If a schedule changes we deal with the airline, not a form.</p>
         <div class="tags"><span>Date changes</span><span>Group bookings</span><span>GST invoice</span></div>
       </article>
       <article class="svc">
-        <h4>Visa Services</h4>
+        <h4><a href="/visa/">Visa Services</a></h4>
         <p>Documentation, appointments and follow-up. Most rejections are paperwork, not bad luck.</p>
         <div class="tags"><span>Tourist</span><span>Business</span><span>Visit</span></div>
       </article>
